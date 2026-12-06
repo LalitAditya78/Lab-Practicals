@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Enrollment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table {
+            width: 100%;
+            max-width: 700px;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        select {
+            padding: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Online Course Enrollment Management</h2>
+
+    <label for="department">Select Department:</label>
+    <select id="department" onchange="display()">
+        <option value="All">All</option>
+        <option value="CSE">CSE</option>
+        <option value="IT">IT</option>
+    </select>
+
+    <h3>Student Records</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Roll Number</th>
+                <th>Course Name</th>
+                <th>Department</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="records">
+            <!-- Table rows will be inserted here by JavaScript -->
+        </tbody>
+    </table>
+
+    <h3>Summary</h3>
+    <table>
+        <tr>
+            <th>Student Names</th>
+            <td id="names"></td>
+        </tr>
+        <tr>
+            <th>JavaScript Students</th>
+            <td id="jsnames"></td>
+        </tr>
+        <tr>
+            <th>Total Enrolled in JavaScript</th>
+            <td id="total"></td>
+        </tr>
+    </table>
+
+    <script>
+        // Array of Objects
+        const enrollments = [
+            { studentName: "Arun", rollNumber: "101", courseName: "JavaScript", department: "CSE", status: "Enrolled" },
+            { studentName: "Priya", rollNumber: "102", courseName: "React JS", department: "CSE", status: "Enrolled" },
+            { studentName: "Kumar", rollNumber: "103", courseName: "JavaScript", department: "CSE", status: "Pending" },
+            { studentName: "Divya", rollNumber: "104", courseName: "Python", department: "IT", status: "Enrolled" },
+            { studentName: "Ravi", rollNumber: "105", courseName: "Python", department: "IT", status: "Enrolled" }
+        ];
+
+        function display() {
+            let department = document.getElementById("department").value;
+
+            // filter()
+            let result = enrollments.filter(e =>
+                department === "All" || e.department === department
+            );
+
+            // Display student records in table rows
+            let output = "";
+            result.forEach(e => {
+                output += `
+                    <tr>
+                        <td>${e.studentName}</td>
+                        <td>${e.rollNumber}</td>
+                        <td>${e.courseName}</td>
+                        <td>${e.department}</td>
+                        <td>${e.status}</td>
+                    </tr>
+                `;
+            });
+            document.getElementById("records").innerHTML = output;
+
+            // Display student names
+            let names = result.map(e => e.studentName);
+            document.getElementById("names").innerHTML = names.length > 0 ? names.join(", ") : "None";
+
+            // filter() & map() for JavaScript students
+            let jsStudents = result.filter(e => e.courseName === "JavaScript");
+            let jsNames = jsStudents.map(e => e.studentName);
+            document.getElementById("jsnames").innerHTML = jsNames.length > 0 ? jsNames.join(", ") : "None";
+
+            // reduce() to count enrolled students
+            let total = jsStudents.reduce((count, e) =>
+                e.status === "Enrolled" ? count + 1 : count, 0
+            );
+            document.getElementById("total").innerHTML = total;
+        }
+
+        display();
+    </script>
+
+</body>
+</html>
