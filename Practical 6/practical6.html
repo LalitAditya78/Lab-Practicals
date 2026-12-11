@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Food Delivery System</title>
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      margin: 24px;
+      background-color: #fafafa;
+    }
+
+    h2 {
+      text-align: center;
+      color: #222;
+    }
+
+    #fetchBtn {
+      padding: 8px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    #itemsContainer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .item-box {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 12px;
+    }
+
+    .item-box img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 10px auto;
+    }
+
+    .item-title {
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .item-info {
+      font-size: 12px;
+      color: #444;
+      margin: 3px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Online Food Delivery System</h2>
+  <button id="fetchBtn" onclick="getMenuItems()">Load Items</button>
+  <div id="itemsContainer"></div>
+
+  <script>
+    async function getMenuItems() {
+      const container = document.getElementById("itemsContainer");
+      container.innerHTML = "<p>Loading...</p>";
+
+      try {
+        const res = await fetch("https://fakestoreapi.com/products");
+        const items = await res.json();
+
+        let htmlText = "";
+
+        for (let i = 0; i < items.length; i++) {
+          const item = items[i];
+          htmlText += `
+            <div class="item-box">
+              <img src="${item.image}" alt="${item.title}">
+              <div class="item-title">${item.id}. ${item.title}</div>
+              <div class="item-info">Category: ${item.category}</div>
+              <div class="item-info">Price: $${item.price}</div>
+              <div class="item-info">Rating: ${item.rating.rate} (${item.rating.count} reviews)</div>
+            </div>
+          `;
+        }
+
+        container.innerHTML = htmlText;
+      } catch (err) {
+        container.innerHTML = "<p>Failed to load data.</p>";
+        console.log("Error:", err);
+      }
+    }
+  </script>
+
+</body>
+</html>
